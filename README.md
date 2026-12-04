@@ -384,6 +384,50 @@ Completed local Docker monitoring, application health checks, container resource
 
 **Monitoring verification was limited to the local application and container. Live AWS CloudWatch monitoring and log ingestion remain pending infrastructure deployment.**
 
+## Day 7 Screenshots and Evidence
+
+### 1. Application Health Checks
+
+![Day 7 Application Health Checks](screenshots/Day%207/Application_Health_Checks.PNG)
+
+### 2. Docker Resource Monitoring
+
+![Day 7 Docker Resource Monitoring](screenshots/Day%207/Docker_Resource_Monitoring.PNG)
+
+### 3. Terraform Configuration Validation
+
+![Day 7 Terraform Validation](screenshots/Day%207/Terraform_Validation.PNG)
+
+### 4. Terraform Infrastructure Execution Plan
+
+**Plan Evidence – Part 1**
+
+![Day 7 Terraform Plan Part 1](screenshots/Day%207/Terraform_Plan1.PNG)
+
+**Plan Evidence – Part 2**
+
+![Day 7 Terraform Plan Part 2](screenshots/Day%207/Terraform_Plan2.PNG)
+
+**Plan Evidence – Part 3**
+
+![Day 7 Terraform Plan Part 3](screenshots/Day%207/Terraform_Plan3.PNG)
+
+**Plan Evidence – Part 4**
+
+![Day 7 Terraform Plan Part 4](screenshots/Day%207/Terraform_Plan4.PNG)
+
+**Plan Evidence – Part 5**
+
+![Day 7 Terraform Plan Part 5](screenshots/Day%207/Terraform_Plan5.PNG)
+
+**Plan Evidence – Part 6**
+
+![Day 7 Terraform Plan Part 6](screenshots/Day%207/Terraform_Plan6.PNG)
+
+**Plan Evidence – Part 7**
+
+![Day 7 Terraform Plan Part 7](screenshots/Day%207/Terraform_Plan7.PNG)
+
 ---
 
 # Technologies Used
