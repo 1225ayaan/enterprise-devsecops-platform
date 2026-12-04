@@ -4,7 +4,7 @@ A hands-on DevSecOps portfolio project focused on building, testing, securing, a
 
 ## Project Overview
 
-This project demonstrates a step-by-step DevSecOps workflow, including Docker containerization, automated CI pipelines, application testing, container vulnerability scanning, Infrastructure as Code (IaC) using Terraform, and AWS infrastructure security analysis.
+This project demonstrates a step-by-step DevSecOps workflow, including Docker containerization, automated CI pipelines, application testing, container vulnerability scanning, Infrastructure as Code (IaC) using Terraform, AWS infrastructure security analysis, application monitoring, and PowerShell automation.
 
 The objective is to demonstrate practical knowledge of DevOps automation, container security, cloud infrastructure, and security-focused development practices.
 
@@ -213,7 +213,7 @@ Performed a structured deployment-readiness review of the Terraform-based AWS in
 - Reviewed Terraform state availability.
 - Reviewed `.gitignore` exclusions for Terraform-related files.
 - Verified Git repository status and tracked provider lock file.
-- Confirmed that the working tree was clean and synchronized with the remote repository.
+- Verified that the working tree was clean and synchronized with the remote repository.
 
 ## Terraform Plan Summary
 
@@ -430,6 +430,88 @@ Completed local Docker monitoring, application health checks, container resource
 
 ---
 
+# Day 8 – PowerShell Automation and Validation
+
+## Objective
+
+Developed a PowerShell automation script to execute essential DevSecOps project validation tasks through a single command.
+
+## 1. Automation Script
+
+Created the automation script:
+
+`scripts/day8-automation.ps1`
+
+The script automates the following tasks:
+
+- Verifies the project Python virtual environment.
+- Runs Python application unit tests using pytest.
+- Builds the Docker image.
+- Checks Terraform formatting.
+- Validates Terraform configuration.
+- Displays individual success or failure messages for each check.
+- Stops execution if a validation step fails.
+
+## 2. Automation Execution
+
+Executed the automation script from the project root using PowerShell:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\day8-automation.ps1
+```
+
+## 3. Automation Results
+
+| Validation | Result |
+|---|---|
+| Python Application Tests | 2 Passed |
+| Docker Image Build | Passed |
+| Terraform Format Check | Passed |
+| Terraform Validation | Passed |
+| Overall Automation | Successful |
+
+### Python Application Tests
+
+- Total tests executed: 2
+- Passed: 2
+- Failed: 0
+
+### Docker Image Build
+
+Successfully built the Docker image:
+
+`devsecops-platform:day8`
+
+### Terraform Validation
+
+- `terraform fmt -check -recursive` – Successful
+- `terraform validate` – Successful
+
+## 4. Day 8 Screenshot Evidence
+
+### PowerShell Automation Execution
+
+![Day 8 Automation Success](screenshots/Day%208/Day8_Automation_Success.PNG)
+
+## 5. Deployment Status
+
+- PowerShell automation completed successfully.
+- Python application tests passed.
+- Docker image built successfully.
+- Terraform formatting and validation completed successfully.
+- No AWS infrastructure was deployed during this automation.
+- No `terraform apply` was executed.
+
+## Day 8 Completion Summary
+
+Successfully implemented and executed a PowerShell automation script that combines application testing, Docker image building, and Terraform validation into a repeatable workflow.
+
+**Overall Result: All Day 8 automation checks passed successfully.**
+
+AWS infrastructure deployment and live CloudWatch verification remain pending.
+
+---
+
 # Technologies Used
 
 - Python
@@ -517,8 +599,8 @@ Note: `terraform plan` reviews proposed infrastructure changes. It does not depl
 - [x] Local application health monitoring
 - [x] Docker container log and resource monitoring
 - [x] Terraform logging configuration review
+- [x] PowerShell automation scripts and validation
 - [ ] AWS infrastructure deployment and live CloudWatch verification
-- [ ] Automation scripts
 - [ ] Final testing and documentation
 
 ---
