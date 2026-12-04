@@ -4,7 +4,9 @@ A hands-on DevSecOps portfolio project focused on building, testing, securing, a
 
 ## Project Overview
 
-This project demonstrates a step-by-step DevSecOps workflow, including Docker containerization, automated CI pipelines, application testing, container vulnerability scanning, and Infrastructure as Code (IaC) using Terraform.
+This project demonstrates a step-by-step DevSecOps workflow, including Docker containerization, automated CI pipelines, application testing, container vulnerability scanning, Infrastructure as Code (IaC) using Terraform, and AWS infrastructure security analysis.
+
+The objective is to demonstrate practical knowledge of DevOps automation, container security, cloud infrastructure, and security-focused development practices.
 
 ---
 
@@ -152,9 +154,11 @@ This project demonstrates a step-by-step DevSecOps workflow, including Docker co
 
 ## Checkov Security Scan Results
 
-- Passed checks: 29
-- Failed checks: 3
-- Skipped checks: 0
+| Security Metric | Result |
+|---|---:|
+| Passed checks | 29 |
+| Failed checks | 3 |
+| Skipped checks | 0 |
 
 ## Remaining Findings and Decisions
 
@@ -171,6 +175,10 @@ Log retention is configured for 7 days instead of the 365-day minimum expected b
 The application Security Group is not attached to an EC2 instance or network interface because compute resources have not yet been provisioned.
 
 These findings have been reviewed and documented. They are not being represented as resolved.
+
+## Day 5 Security Scan Evidence
+
+![Day 5 Checkov Terraform Security Scan](screenshots/Day%205/Day5_Checkov_Security_Scan.png)
 
 ## Terraform Validation
 
@@ -239,6 +247,20 @@ Performed a structured deployment-readiness review of the Terraform-based AWS in
 
 The findings and limitations were reviewed and documented. No unresolved security finding is represented as fixed.
 
+## Day 6 Implementation Evidence
+
+### 1. Terraform Configuration Validation
+
+![Day 6 Terraform Validation](screenshots/Day%206/Terraform_Validation.PNG)
+
+### 2. Terraform Infrastructure Execution Plan
+
+![Day 6 Terraform Plan](screenshots/Day%206/Terraform_Plan.PNG)
+
+### 3. GitHub Commit and Push
+
+![Day 6 GitHub Commit and Push](screenshots/Day%206/GitHub_Commit_Push.PNG)
+
 ## Deployment Readiness Status
 
 Terraform configuration validation, security review, and deployment planning were completed successfully.
@@ -270,6 +292,8 @@ AWS deployment remains pending further cost assessment and explicit deployment a
 ---
 
 # Run Locally
+
+Run the following commands from the project root:
 
 ```powershell
 python -m venv .venv
@@ -342,6 +366,6 @@ Note: `terraform plan` reviews proposed infrastructure changes. It does not depl
 
 GitHub: https://github.com/1225ayaan
 
-Project Repository:
+## Project Repository
 
 https://github.com/1225ayaan/enterprise-devsecops-platform
