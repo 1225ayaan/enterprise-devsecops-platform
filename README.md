@@ -94,7 +94,7 @@ This project demonstrates a step-by-step DevSecOps workflow, including Docker co
 - Configured the AWS provider.
 - Selected AWS region `eu-north-1` (Stockholm).
 - Created Terraform configuration for an AWS VPC.
-- Defined a public subnet with public IP assignment enabled.
+- Defined a subnet with automatic public IP assignment disabled.
 - Configured an Internet Gateway.
 - Created a public route table.
 - Configured an internet route and subnet association.
@@ -112,7 +112,9 @@ This project demonstrates a step-by-step DevSecOps workflow, including Docker co
 - HTTP ingress is optional and disabled by default.
 - An approved CIDR range must be explicitly supplied to enable HTTP ingress.
 - CIDR input is validated through Terraform variable validation.
-- Outbound traffic is currently allowed to all destinations.
+- Outbound traffic is restricted to HTTPS (TCP 443) and DNS (UDP 53).
+- Automatic public IP assignment is disabled on the subnet.
+- The subnet still has a route to the Internet Gateway; it is not a fully isolated private subnet.
 - Terraform state and local provider cache files are excluded from Git tracking.
 
 ## Terraform Validation
@@ -120,9 +122,57 @@ This project demonstrates a step-by-step DevSecOps workflow, including Docker co
 - `terraform fmt` – Successful
 - `terraform validate` – Successful
 - `terraform plan` – Successful
-- Planned resources: 7 to add, 0 to change, 0 to destroy.
+- Original Day 4 plan: 7 to add, 0 to change, 0 to destroy.
 
-**Deployment Status:** Terraform configuration and execution plan are completed. AWS infrastructure deployment and verification are pending.
+**Deployment Status:** Terraform configuration and execution plan were completed. AWS infrastructure deployment was not performed.
+
+---
+
+# Day 5 – Terraform Security Hardening with Checkov
+
+## Implemented
+
+- Installed and configured Checkov for Terraform security analysis.
+- Scanned AWS infrastructure configuration for security misconfigurations.
+- Disabled automatic public IP assignment on the subnet.
+- Restricted Security Group outbound traffic to HTTPS (TCP 443) and DNS (UDP 53).
+- Restricted the default VPC Security Group by removing inbound and outbound rules.
+- Configured VPC Flow Logs to capture all traffic.
+- Created a CloudWatch Log Group with 7-day retention.
+- Configured an IAM role and policy for VPC Flow Logs.
+- Reviewed Terraform configuration using `terraform fmt` and `terraform validate`.
+- Reviewed the Terraform execution plan without deploying AWS resources.
+
+## Checkov Security Scan Results
+
+- Passed checks: 29
+- Failed checks: 3
+- Skipped checks: 0
+
+## Remaining Findings and Decisions
+
+**1. CKV_AWS_158 – CloudWatch Log Group Encryption**
+
+The CloudWatch Log Group does not use a customer-managed KMS key. KMS encryption is deferred for this development setup to avoid additional cost and complexity.
+
+**2. CKV_AWS_338 – CloudWatch Log Retention**
+
+Log retention is configured for 7 days instead of the 365-day minimum expected by this Checkov check. Short retention is intentional for this development environment.
+
+**3. CKV2_AWS_5 – Security Group Attachment**
+
+The application Security Group is not attached to an EC2 instance or network interface because compute resources have not yet been provisioned.
+
+These findings have been reviewed and documented. They are not being represented as resolved.
+
+## Terraform Validation
+
+- `terraform fmt` – Successful
+- `terraform validate` – Successful
+- `terraform plan` – Successful
+- Planned resources: 12 to add, 0 to change, 0 to destroy.
+
+**Deployment Status:** Terraform plan reviewed successfully. No `terraform apply` was performed, and no AWS infrastructure was deployed.
 
 ---
 
@@ -135,8 +185,11 @@ This project demonstrates a step-by-step DevSecOps workflow, including Docker co
 - GitHub Actions
 - Pytest
 - Trivy
+- Checkov
 - Terraform
 - AWS
+- Amazon VPC
+- Amazon CloudWatch
 - HCL
 - YAML
 - PowerShell
@@ -202,8 +255,10 @@ Note: `terraform plan` reviews proposed infrastructure changes. It does not depl
 - [x] Automated application testing
 - [x] Trivy container vulnerability scanning
 - [x] Terraform Infrastructure as Code configuration
+- [x] Terraform security analysis with Checkov
+- [x] VPC Flow Logs configuration
 - [ ] AWS infrastructure deployment and verification
-- [ ] Monitoring and logging
+- [ ] Monitoring and logging verification
 - [ ] Automation scripts
 - [ ] Final testing and documentation
 

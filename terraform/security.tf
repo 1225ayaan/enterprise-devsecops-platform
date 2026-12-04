@@ -1,3 +1,4 @@
+
 resource "aws_security_group" "devsecops_sg" {
   name        = "devsecops-security-group"
   description = "Security group for DevSecOps application"
@@ -15,11 +16,21 @@ resource "aws_security_group" "devsecops_sg" {
     }
   }
 
+  # Allow outbound HTTPS traffic
   egress {
-    description = "Allow outbound traffic"
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
+    description = "Allow outbound HTTPS traffic"
+    from_port   = 443
+    to_port     = 443
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  # Allow DNS queries
+  egress {
+    description = "Allow outbound DNS queries"
+    from_port   = 53
+    to_port     = 53
+    protocol    = "udp"
     cidr_blocks = ["0.0.0.0/0"]
   }
 

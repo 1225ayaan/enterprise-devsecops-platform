@@ -1,3 +1,4 @@
+
 # Create AWS VPC
 resource "aws_vpc" "devsecops_vpc" {
   cidr_block           = "10.0.0.0/16"
@@ -15,7 +16,7 @@ resource "aws_vpc" "devsecops_vpc" {
 resource "aws_subnet" "public_subnet" {
   vpc_id                  = aws_vpc.devsecops_vpc.id
   cidr_block              = "10.0.1.0/24"
-  map_public_ip_on_launch = true
+  map_public_ip_on_launch = false
 
   tags = {
     Name = "devsecops-public-subnet"
@@ -51,4 +52,18 @@ resource "aws_route" "internet_route" {
 resource "aws_route_table_association" "public_association" {
   subnet_id      = aws_subnet.public_subnet.id
   route_table_id = aws_route_table.public_rt.id
+}
+
+# Restrict the Default VPC Security Group
+resource "aws_default_security_group" "default" {
+  vpc_id = aws_vpc.devsecops_vpc.id
+
+  ingress = []
+  egress  = []
+
+  tags = {
+    Name        = "devsecops-default-security-group"
+    Project     = "Enterprise-DevSecOps"
+    Environment = "development"
+  }
 }
