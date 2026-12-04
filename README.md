@@ -271,6 +271,121 @@ AWS deployment remains pending further cost assessment and explicit deployment a
 
 ---
 
+# Day 7 – Application Monitoring and Logging
+
+## Objective
+
+Reviewed application health, Docker container logs, resource utilization, and AWS CloudWatch logging configuration as part of the DevSecOps monitoring and observability workflow.
+
+All monitoring activities were performed locally. No AWS infrastructure was deployed.
+
+## 1. Docker Container Monitoring
+
+- Inspected existing Docker containers using `docker ps -a`.
+- Identified the stopped application container.
+- Reviewed container logs using `docker logs devsecops-app`.
+- Successfully restarted the Flask application container.
+- Verified that the container was running on port 5000.
+
+## 2. Application Health Checks
+
+Verified both Flask application endpoints:
+
+| Endpoint | Result |
+|---|---|
+| `/health` | HTTP 200 – healthy |
+| `/` | HTTP 200 – Application working successfully |
+
+Performed five consecutive health checks using PowerShell.
+
+**Health Check Results: 5/5 Successful**
+
+All five checks returned the expected `healthy` status.
+
+## 3. Docker Resource Monitoring
+
+Inspected container resource utilization using:
+
+`docker stats devsecops-app --no-stream`
+
+| Metric | Observed Value |
+|---|---:|
+| CPU Usage | 0.03% |
+| Memory Usage | 22.5 MiB |
+| Memory Utilization | 1.26% |
+| Running Processes | 1 |
+| Network Input | 6.01 kB |
+| Network Output | 4.09 kB |
+| Block I/O Read | 27.8 MB |
+| Block I/O Write | 0 B |
+
+These values represent a point-in-time resource snapshot and not continuous monitoring.
+
+## 4. Application Log Analysis
+
+Reviewed Flask application logs and confirmed successful requests to the home and health endpoints.
+
+The logs showed:
+
+- Successful Flask application startup.
+- Successful HTTP 200 response from `/`.
+- Successful HTTP 200 response from `/health`.
+- No application errors in the inspected log output.
+
+The Flask development-server warning was also observed. A production WSGI server should be used for production deployments.
+
+## 5. AWS CloudWatch Logging Configuration Review
+
+Reviewed the Terraform logging configuration in `terraform/logging.tf`.
+
+Components reviewed:
+
+- CloudWatch Log Group: `/aws/vpc/devsecops-flow-logs`
+- Log retention: 7 days
+- IAM Role for VPC Flow Logs
+- IAM inline policy for CloudWatch Logs
+- VPC Flow Logs with `traffic_type = "ALL"`
+- CloudWatch Logs as the configured destination
+
+The Terraform configuration was reviewed locally. Actual CloudWatch log ingestion was not verified because AWS infrastructure has not been deployed.
+
+## 6. Terraform Configuration Validation
+
+Executed the following Terraform checks:
+
+- `terraform fmt -check` – Successful
+- `terraform validate` – Successful
+- `terraform plan` – Successful
+
+Terraform configuration validation completed successfully.
+
+## 7. Terraform Plan Summary
+
+| Metric | Result |
+|---|---:|
+| Resources to create | 12 |
+| Resources to change | 0 |
+| Resources to destroy | 0 |
+| AWS region | eu-north-1 |
+| Terraform validation | Successful |
+
+The execution plan includes the VPC, subnet, Internet Gateway, route table, Security Groups, IAM resources, CloudWatch Log Group, and VPC Flow Logs.
+
+## 8. Deployment and Cost Considerations
+
+- No `terraform apply` was executed.
+- No AWS infrastructure was deployed during Day 7.
+- CloudWatch logging and VPC Flow Logs remain configured in Terraform but are not active AWS services for this project.
+- AWS deployment remains subject to further cost assessment and explicit approval.
+
+## Day 7 Completion Summary
+
+Completed local Docker monitoring, application health checks, container resource inspection, application log analysis, and Terraform logging configuration review.
+
+**Monitoring verification was limited to the local application and container. Live AWS CloudWatch monitoring and log ingestion remain pending infrastructure deployment.**
+
+---
+
 # Technologies Used
 
 - Python
@@ -353,10 +468,12 @@ Note: `terraform plan` reviews proposed infrastructure changes. It does not depl
 - [x] Trivy container vulnerability scanning
 - [x] Terraform Infrastructure as Code configuration
 - [x] Terraform security analysis with Checkov
-- [x] VPC Flow Logs configuration
+- [x] VPC Flow Logs Terraform configuration
 - [x] AWS infrastructure deployment readiness review
-- [ ] AWS infrastructure deployment and verification
-- [ ] Monitoring and logging verification
+- [x] Local application health monitoring
+- [x] Docker container log and resource monitoring
+- [x] Terraform logging configuration review
+- [ ] AWS infrastructure deployment and live CloudWatch verification
 - [ ] Automation scripts
 - [ ] Final testing and documentation
 
