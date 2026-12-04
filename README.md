@@ -24,9 +24,11 @@ This project demonstrates a step-by-step DevSecOps workflow, including Docker co
 ## Day 1 Screenshots
 
 ### 1. Application and Project Setup
+
 ![Day 1 Application](screenshots/Day%201/Enterprise_DevsecOps_project.PNG)
 
 ### 2. Docker Implementation
+
 ![Day 1 Docker](screenshots/Day%201/Enterprise_DevsecOps_project1.PNG)
 
 ---
@@ -47,12 +49,15 @@ This project demonstrates a step-by-step DevSecOps workflow, including Docker co
 ## Day 2 Screenshots
 
 ### 1. GitHub Actions Workflow
+
 ![Day 2 GitHub Actions](screenshots/Day%202/Enterprise_DevsecOps_project2.PNG)
 
 ### 2. Automated Testing
+
 ![Day 2 Automated Tests](screenshots/Day%202/Enterprise_DevsecOps_project3.PNG)
 
 ### 3. Docker Build in CI Pipeline
+
 ![Day 2 Docker Build](screenshots/Day%202/Enterprise_DevsecOps_project4.PNG)
 
 ---
@@ -79,9 +84,11 @@ This project demonstrates a step-by-step DevSecOps workflow, including Docker co
 ## Day 3 Screenshots
 
 ### 1. Trivy Security Scan
+
 ![Day 3 Trivy Scan](screenshots/Day%203/Enterprise_DevsecOps_project5.PNG)
 
 ### 2. GitHub Actions Successful Workflow
+
 ![Day 3 Workflow Success](screenshots/Day%203/Enterprise_DevsecOps_project6.PNG)
 
 ---
@@ -176,6 +183,72 @@ These findings have been reviewed and documented. They are not being represented
 
 ---
 
+# Day 6 – AWS Infrastructure Deployment Readiness Review
+
+## Objective
+
+Performed a structured deployment-readiness review of the Terraform-based AWS infrastructure, focusing on configuration validation, security controls, provider consistency, state management, and Git repository security.
+
+## Activities Completed
+
+- Verified AWS CLI identity and configured AWS region.
+- Reviewed Terraform infrastructure configuration files.
+- Executed `terraform fmt -check` successfully.
+- Executed `terraform validate` successfully.
+- Generated and reviewed the Terraform execution plan.
+- Reviewed VPC, subnet, Internet Gateway, and route table configuration.
+- Reviewed Security Group ingress and egress rules.
+- Reviewed IAM permissions configured for VPC Flow Logs.
+- Reviewed CloudWatch Log Group configuration and retention settings.
+- Verified AWS provider configuration.
+- Verified the Terraform dependency lock file.
+- Reviewed Terraform state availability.
+- Reviewed `.gitignore` exclusions for Terraform-related files.
+- Verified Git repository status and tracked provider lock file.
+- Confirmed that the working tree was clean and synchronized with the remote repository.
+
+## Terraform Plan Summary
+
+| Metric | Result |
+|---|---|
+| Resources to create | 12 |
+| Resources to change | 0 |
+| Resources to destroy | 0 |
+| Terraform validation | Successful |
+| AWS region | eu-north-1 |
+| AWS provider version | 6.75.0 |
+
+## Security Review
+
+- Automatic public IP assignment is disabled on the subnet.
+- Default Security Group ingress and egress rules are restricted.
+- Application Security Group HTTP ingress is optional and disabled by default.
+- Outbound Security Group traffic is restricted to HTTPS and DNS.
+- VPC Flow Logs are configured to capture all traffic.
+- IAM permissions for Flow Logs delivery were reviewed.
+- Terraform state and sensitive variable files are excluded through `.gitignore`.
+- Terraform provider lock file is tracked in Git for dependency consistency.
+
+## Findings and Considerations
+
+- CloudWatch Log Group retention is configured for 7 days.
+- Customer-managed KMS encryption is not configured.
+- Application Security Group is not yet attached to an EC2 instance or network interface.
+- CloudWatch Logs and VPC Flow Logs may incur AWS charges after deployment.
+- Infrastructure deployment requires a further cost and security assessment.
+
+The findings and limitations were reviewed and documented. No unresolved security finding is represented as fixed.
+
+## Deployment Readiness Status
+
+Terraform configuration validation, security review, and deployment planning were completed successfully.
+
+No `terraform apply` was executed. No AWS infrastructure was deployed during this review.
+
+AWS deployment remains pending further cost assessment and explicit deployment approval.
+
+---
+
 # Technologies Used
 
 - Python
@@ -257,6 +330,7 @@ Note: `terraform plan` reviews proposed infrastructure changes. It does not depl
 - [x] Terraform Infrastructure as Code configuration
 - [x] Terraform security analysis with Checkov
 - [x] VPC Flow Logs configuration
+- [x] AWS infrastructure deployment readiness review
 - [ ] AWS infrastructure deployment and verification
 - [ ] Monitoring and logging verification
 - [ ] Automation scripts
