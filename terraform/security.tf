@@ -3,12 +3,16 @@ resource "aws_security_group" "devsecops_sg" {
   description = "Security group for DevSecOps application"
   vpc_id      = aws_vpc.devsecops_vpc.id
 
-  ingress {
-    description = "Allow HTTP traffic from approved IP range"
-    from_port   = 80
-    to_port     = 80
-    protocol    = "tcp"
-    cidr_blocks = [var.allowed_http_cidr]
+  dynamic "ingress" {
+    for_each = var.allowed_http_cidr == null ? [] : [var.allowed_http_cidr]
+
+    content {
+      description = "Allow HTTP traffic from approved IP range"
+      from_port   = 80
+      to_port     = 80
+      protocol    = "tcp"
+      cidr_blocks = [ingress.value]
+    }
   }
 
   egress {
