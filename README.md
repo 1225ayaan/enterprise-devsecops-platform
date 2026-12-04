@@ -1,16 +1,17 @@
 ﻿# Enterprise-Grade DevSecOps Platform
 
-A hands-on DevSecOps portfolio project focused on building, testing, securing, and deploying applications using modern DevOps tools and cloud technologies.
+A hands-on DevSecOps portfolio project focused on building, testing, securing, and managing application infrastructure using modern DevOps tools and cloud technologies.
 
 ## Project Overview
 
-This project demonstrates a step-by-step implementation of a DevSecOps workflow, including Docker containerization, automated CI pipelines, application testing, and container vulnerability scanning.
+This project demonstrates a step-by-step DevSecOps workflow, including Docker containerization, automated CI pipelines, application testing, container vulnerability scanning, and Infrastructure as Code (IaC) using Terraform.
 
 ---
 
 # Day 1 – Project Setup and Docker Containerization
 
 ## Implemented
+
 - Created a Python Flask application.
 - Developed a health-check endpoint.
 - Created a Dockerfile.
@@ -33,6 +34,7 @@ This project demonstrates a step-by-step implementation of a DevSecOps workflow,
 # Day 2 – CI Pipeline and Automated Testing
 
 ## Implemented
+
 - Integrated GitHub Actions.
 - Created an automated CI workflow.
 - Configured Python environment.
@@ -58,6 +60,7 @@ This project demonstrates a step-by-step implementation of a DevSecOps workflow,
 # Day 3 – Container Security Scanning with Trivy
 
 ## Implemented
+
 - Integrated Trivy vulnerability scanner into GitHub Actions.
 - Automated Docker image security scanning.
 - Scanned operating system packages and Python dependencies.
@@ -83,6 +86,46 @@ This project demonstrates a step-by-step implementation of a DevSecOps workflow,
 
 ---
 
+# Day 4 – AWS Infrastructure as Code with Terraform
+
+## Implemented
+
+- Installed and configured Terraform CLI.
+- Configured the AWS provider.
+- Selected AWS region `eu-north-1` (Stockholm).
+- Created Terraform configuration for an AWS VPC.
+- Defined a public subnet with public IP assignment enabled.
+- Configured an Internet Gateway.
+- Created a public route table.
+- Configured an internet route and subnet association.
+- Created an AWS Security Group.
+- Used Terraform input variables for HTTP ingress configuration.
+- Added CIDR validation to the input variable.
+- Implemented dynamic ingress rules so HTTP access is disabled by default.
+- Configured Terraform outputs for VPC, subnet, and security group IDs.
+- Added Terraform-related exclusions to `.gitignore`.
+- Validated and reviewed the infrastructure execution plan.
+- Pushed Terraform configuration to GitHub.
+
+## Security Considerations
+
+- HTTP ingress is optional and disabled by default.
+- An approved CIDR range must be explicitly supplied to enable HTTP ingress.
+- CIDR input is validated through Terraform variable validation.
+- Outbound traffic is currently allowed to all destinations.
+- Terraform state and local provider cache files are excluded from Git tracking.
+
+## Terraform Validation
+
+- `terraform fmt` – Successful
+- `terraform validate` – Successful
+- `terraform plan` – Successful
+- Planned resources: 7 to add, 0 to change, 0 to destroy.
+
+**Deployment Status:** Terraform configuration and execution plan are completed. AWS infrastructure deployment and verification are pending.
+
+---
+
 # Technologies Used
 
 - Python
@@ -92,6 +135,9 @@ This project demonstrates a step-by-step implementation of a DevSecOps workflow,
 - GitHub Actions
 - Pytest
 - Trivy
+- Terraform
+- AWS
+- HCL
 - YAML
 - PowerShell
 
@@ -133,16 +179,33 @@ Expected health response:
 
 ---
 
+# Terraform Commands
+
+Run these commands from the Terraform directory:
+
+```powershell
+cd terraform
+terraform init
+terraform fmt
+terraform validate
+terraform plan
+```
+
+Note: `terraform plan` reviews proposed infrastructure changes. It does not deploy resources.
+
+---
+
 # Project Roadmap
 
 - [x] Flask application and Docker containerization
 - [x] GitHub Actions CI pipeline
 - [x] Automated application testing
 - [x] Trivy container vulnerability scanning
-- [ ] Terraform Infrastructure as Code
-- [ ] AWS cloud deployment
+- [x] Terraform Infrastructure as Code configuration
+- [ ] AWS infrastructure deployment and verification
 - [ ] Monitoring and logging
 - [ ] Automation scripts
+- [ ] Final testing and documentation
 
 ---
 
@@ -151,4 +214,5 @@ Expected health response:
 GitHub: https://github.com/1225ayaan
 
 Project Repository:
+
 https://github.com/1225ayaan/enterprise-devsecops-platform
