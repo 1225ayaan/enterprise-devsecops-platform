@@ -512,6 +512,112 @@ AWS infrastructure deployment and live CloudWatch verification remain pending.
 
 ---
 
+# Day 9 – Final Testing and Project Verification
+
+## Objective
+
+Performed final application testing, Docker image verification, container vulnerability scan review, Terraform security analysis, and infrastructure configuration validation.
+
+## 1. Python Application Tests
+
+Executed the automated test suite:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests -v
+```
+
+Results:
+
+- Total tests: 2
+- Passed: 2
+- Failed: 0
+
+Both the home endpoint and health endpoint tests passed successfully.
+
+## 2. Docker Image Build and Verification
+
+Successfully built the final Docker image:
+
+`devsecops-platform:day9`
+
+Verified that the following project image tags were available locally:
+
+- `devsecops-platform:v1`
+- `devsecops-platform:day8`
+- `devsecops-platform:day9`
+
+Docker image build and local image verification completed successfully.
+
+## 3. Trivy Vulnerability Scan Review
+
+Reviewed the successful GitHub Actions Trivy scan using `aquasecurity/trivy-action@v0.36.0`.
+
+| Scan Detail | Result |
+|---|---|
+| Trivy version | 0.70.0 |
+| Scanned image | devsecops-platform:v1 |
+| Debian OS package vulnerabilities | 0 |
+| Python dependency vulnerabilities | 0 |
+| HIGH and CRITICAL vulnerability gate | Passed |
+| GitHub Actions scan | Successful |
+
+The Trivy verification was performed through GitHub Actions. A local Windows Trivy installation was not used.
+
+## 4. Checkov Terraform Security Review
+
+Executed Checkov against the Terraform configuration.
+
+| Security Metric | Result |
+|---|---:|
+| Passed checks | 29 |
+| Failed checks | 3 |
+| Skipped checks | 0 |
+
+The three previously documented findings remain:
+
+- CKV_AWS_158 – CloudWatch Log Group KMS encryption.
+- CKV_AWS_338 – CloudWatch Log Group retention period.
+- CKV2_AWS_5 – Application Security Group attachment.
+
+These findings were reviewed and documented, not represented as resolved.
+
+## 5. Terraform Final Validation
+
+Executed the final Terraform checks:
+
+- `terraform fmt -check -recursive` – Successful
+- `terraform validate` – Successful
+- `terraform plan` – Successful
+
+### Final Terraform Plan Summary
+
+| Metric | Result |
+|---|---:|
+| Resources to add | 12 |
+| Resources to change | 0 |
+| Resources to destroy | 0 |
+| AWS region | eu-north-1 |
+
+Terraform formatting, configuration validation, and execution plan review completed successfully.
+
+## 6. Deployment Status
+
+- Final Terraform plan reviewed successfully.
+- No `terraform apply` was executed.
+- No AWS infrastructure was deployed.
+- Live AWS CloudWatch log ingestion was not verified.
+- Deployment remains pending separate cost assessment and explicit approval.
+
+## Day 9 Completion Summary
+
+Completed final Python testing, Docker image build and verification, Trivy scan review, Checkov security analysis, and Terraform formatting, validation, and plan review.
+
+**Final local validation: Successful.**
+
+The nine-day DevSecOps portfolio project implementation, testing, and documentation are complete. Actual AWS deployment and live CloudWatch verification remain outside the completed scope.
+
+---
+
 # Technologies Used
 
 - Python
@@ -600,8 +706,8 @@ Note: `terraform plan` reviews proposed infrastructure changes. It does not depl
 - [x] Docker container log and resource monitoring
 - [x] Terraform logging configuration review
 - [x] PowerShell automation scripts and validation
+- [x] Final testing and documentation
 - [ ] AWS infrastructure deployment and live CloudWatch verification
-- [ ] Final testing and documentation
 
 ---
 
